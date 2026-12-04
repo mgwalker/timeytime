@@ -28,12 +28,7 @@ def reports(request):
             end_time__lt=end_of_week,
             deleted=False,
             editedto=None,
-        ) | Entry.objects.filter(
-            start_time__gt=start_of_week,
-            end_time=None,
-            deleted=False,
-            editedto=None,
-        )
+        ).order_by("start_time")
 
         week = [
             {"entry": get_tz_entry(entry), "duration": get_entry_duration(entry)}
