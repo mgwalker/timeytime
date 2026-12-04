@@ -18,21 +18,22 @@ def index(request):
         ).first()
 
         # Identify the first day of the current week. For our
-        # purposes, weeks start on Sunday. If the current day
-        # is Sunday, it is the first day of the current week.
+        # purposes, weeks start on Saturday. If the current day
+        # is Saturday, it is the first day of the current week.
         start_of_week = (
             datetime.now()
             .astimezone(ZoneInfo("America/Chicago"))
             .replace(hour=0, minute=0, second=0, microsecond=0)
         )
-        # Sunday is the 7th day in Python datetime, so we
-        # only need to adjust the other days.
+        # Saturday is the 6th day in Python datetime (its value is
+        # 5, because it is zero indexed), so we only need to adjust
+        # the other days.
         if start_of_week.weekday() < 6:
             # Since Monday is day 0 but we're looking for
-            # Sunday, we need to remvoe an extra day in
-            # the time delta (hence the +1 in the time
+            # Saturday, we need to remove an extra two days
+            # in the time delta (hence the +1 in the time
             # delta creation).
-            start_of_week -= timedelta(days=start_of_week.weekday() + 1)
+            start_of_week -= timedelta(days=start_of_week.weekday() + 2)
 
         entries = (
             Entry.objects.filter(

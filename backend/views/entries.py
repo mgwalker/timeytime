@@ -1,7 +1,9 @@
-from django.shortcuts import redirect
-from backend.models import Entry
 from datetime import datetime
+
+from django.shortcuts import redirect
 from django.utils.timezone import UTC
+
+from backend.models import Entry
 
 
 def edit_entry(request):
