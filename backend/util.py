@@ -21,7 +21,13 @@ def get_week_dates(past=0):
 
     start_of_week -= timedelta(weeks=past)
 
-    start_of_week -= timedelta(days=start_of_week.weekday() + 1)
+    """
+    Monday = 0
+    This code makes the date range for a given time period
+    Saturday to Friday. This should be configurable, but it's
+    not yet.
+    """
+    start_of_week -= timedelta(days=start_of_week.weekday() + 2)
     end_of_week = start_of_week + timedelta(days=7)
     return (start_of_week, end_of_week)
 
