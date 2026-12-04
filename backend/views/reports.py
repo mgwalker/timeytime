@@ -57,7 +57,6 @@ def reports(request):
             }
             for entries in sorted_clients
         ]
-        print(client_summary)
 
         days = []
         for _, day_entries in groupby(entries, lambda entry: entry.start_time.day):

@@ -4,8 +4,6 @@ from django.contrib.auth.models import User
 from django.db import models
 from django.utils.timezone import UTC
 
-from backend.isto import quick_timestamp
-
 
 def _utc_now():
     return datetime.utcnow().replace(tzinfo=UTC)
@@ -50,15 +48,9 @@ class Entry(models.Model):
         client = Client.objects.get(id=id)
         cls.objects.create(client=client)
 
-        if client.name == "Illinois Treasurer":
-            quick_timestamp()
-
     @classmethod
     def stop(cls):
         active = cls.objects.filter(end_time=None).first()
         if active:
-            if active.client.name == "Illinois Treasurer":
-                quick_timestamp()
-
             active.end_time = datetime.utcnow().replace(tzinfo=UTC)
             active.save()

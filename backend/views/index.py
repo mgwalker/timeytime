@@ -12,7 +12,7 @@ def index(request):
         clients = Client.objects.filter(owner=request.user)
 
         # Get the active entry for this user. The active entry is
-        # the msot recent edit of an entry without an ending time.
+        # the most recent edit of an entry without an ending time.
         active = Entry.objects.filter(
             client__owner=request.user, end_time=None, editedto=None
         ).first()
@@ -27,7 +27,7 @@ def index(request):
         )
         # Sunday is the 7th day in Python datetime, so we
         # only need to adjust the other days.
-        if(start_of_week.weekday() < 6):
+        if start_of_week.weekday() < 6:
             # Since Monday is day 0 but we're looking for
             # Sunday, we need to remvoe an extra day in
             # the time delta (hence the +1 in the time
@@ -36,10 +36,10 @@ def index(request):
 
         entries = (
             Entry.objects.filter(
-                client__owner=request.user,     # Only this user's entries
+                client__owner=request.user,  # Only this user's entries
                 start_time__gte=start_of_week,  # Only this week's entries
-                deleted=False,                  # Only undeleted entries
-                editedto=None,                  # The most recent edit of entries
+                deleted=False,  # Only undeleted entries
+                editedto=None,  # The most recent edit of entries
             )
             .order_by("start_time")
             .reverse()
